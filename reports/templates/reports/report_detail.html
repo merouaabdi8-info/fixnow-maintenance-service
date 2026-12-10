@@ -1,0 +1,25 @@
+{% extends "reports/base.html" %}
+{% block content %}
+<article class="narrow">
+  <a href="{% url 'report_list' %}" class="muted">Retour à la liste</a>
+  <h1>{{ report.title }}</h1>
+  <p><span class="status s-{{ report.status|slugify }}">{{ report.get_status_display }}</span></p>
+  <dl>
+    <dt>Catégorie</dt><dd>{{ report.get_category_display }}</dd>
+    <dt>Lieu</dt><dd>{{ report.location }}</dd>
+    <dt>Priorité</dt><dd>{{ report.get_priority_display|default:"Non définie" }}</dd>
+    <dt>Envoyé le</dt><dd>{{ report.created_at|date:"d/m/Y H:i" }}</dd>
+    <dt>Étudiant (id)</dt><dd>{{ report.student_id }}</dd>
+  </dl>
+  <p>{{ report.description|linebreaksbr }}</p>
+  {% if report.photo %}<img src="{{ report.photo.url }}" alt="Photo du problème">{% endif %}
+
+  {% if priority_form %}
+  <form method="post" class="form">
+    {% csrf_token %}
+    <label>{{ priority_form.priority.label }} {{ priority_form.priority }}</label>
+    <button class="btn">Mettre à jour la priorité</button>
+  </form>
+  {% endif %}
+</article>
+{% endblock %}

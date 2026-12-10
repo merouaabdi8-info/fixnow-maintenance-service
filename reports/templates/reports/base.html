@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FixNow{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'reports/style.css' %}">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="{% url 'report_list' %}">FixNow</a>
+    {% if request.jwt_user %}
+      <nav>
+        <a href="{% url 'report_list' %}">Signalements</a>
+        {% if request.jwt_user.role == "STUDENT" %}
+          <a class="btn" href="{% url 'report_create' %}">Signaler un problème</a>
+        {% endif %}
+        <a href="{% url 'web_logout' %}">Déconnexion</a>
+      </nav>
+    {% endif %}
+  </header>
+  <main>
+    {% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

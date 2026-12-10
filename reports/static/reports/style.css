@@ -1,0 +1,76 @@
+/* FixNow — palette nude */
+:root{
+  --bg:#f6eee8;
+  --surface:#fffaf6;
+  --sand:#eadbcf;
+  --line:#e4d3c6;
+  --ink:#3d2e28;
+  --muted:#8b7366;
+  --accent:#b98a73;
+  --accent-dark:#9a6c57;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,Roboto,sans-serif}
+
+/* barre du haut */
+.bar{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;
+  padding:1rem 2rem;background:var(--sand);border-bottom:1px solid var(--line)}
+.bar a{color:var(--ink);text-decoration:none}
+.bar nav a:not(.btn):hover{color:var(--accent-dark)}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;font-weight:700;letter-spacing:.5px}
+nav{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
+
+/* contenu */
+main{max-width:980px;margin:2.5rem auto;padding:0 1.25rem}
+.narrow{max-width:520px;margin:0 auto}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:2.1rem;margin:.4rem 0 1rem}
+.muted{color:var(--muted)}
+a{color:var(--accent-dark)}
+
+/* boutons */
+.btn{display:inline-block;background:var(--accent);color:#fff !important;border:0;
+  padding:.65rem 1.3rem;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;
+  transition:background .2s}
+.btn:hover{background:var(--accent-dark)}
+
+/* formulaires */
+.form{display:grid;gap:1rem;background:var(--surface);padding:1.75rem;border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 8px 24px rgba(120,85,65,.08);margin-top:1rem}
+.form label{display:grid;gap:.35rem;font-weight:600;font-size:.95rem}
+.form input,.form textarea,.form select{font:inherit;padding:.65rem .8rem;border:1px solid var(--line);
+  border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(185,138,115,.2)}
+.form .btn{width:100%;margin-top:.3rem}
+
+/* tableau */
+.scroll{overflow-x:auto}
+.list{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);
+  border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.list th{background:var(--sand);text-align:left;font-weight:600;font-size:.9rem;color:var(--muted)}
+.list th,.list td{padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+.list tr:last-child td{border-bottom:0}
+.list tbody tr:hover{background:#fbf3ed}
+.list a{font-weight:600;text-decoration:none}
+
+/* statuts */
+.status{display:inline-block;padding:.2rem .7rem;border-radius:999px;font-size:.82rem;font-weight:600;
+  background:#efe4dc;color:var(--muted)}
+.s-submitted,.s-needs-more-info{background:#f3e3cf;color:#93652f}
+.s-verified,.s-forwarded,.s-assigned,.s-in-progress{background:#ead8ce;color:#7b5040}
+.s-resolved{background:#e1e6d6;color:#5c6b48}
+.s-rejected{background:#f1d6d1;color:#9a4b42}
+
+/* messages */
+.msg{padding:.75rem 1rem;border-radius:12px;background:#efe4dc}
+.msg.error{background:#f1d6d1;color:#9a4b42}
+.msg.success{background:#e1e6d6;color:#5c6b48}
+
+/* vide / détail */
+.empty{background:var(--surface);border:1px dashed var(--accent);padding:2.5rem;text-align:center;border-radius:18px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.2rem;background:var(--surface);
+  padding:1.2rem;border:1px solid var(--line);border-radius:18px}
+dt{color:var(--muted)}
+dd{margin:0}
+img{max-width:100%;border-radius:18px;margin-top:1rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

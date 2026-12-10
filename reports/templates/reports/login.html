@@ -1,0 +1,14 @@
+{% extends "reports/base.html" %}
+{% block title %}Connexion · FixNow{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Connexion</h1>
+  <p class="muted">Vos identifiants sont vérifiés par le service des comptes.</p>
+  <form method="post" class="form">
+    {% csrf_token %}
+    <label>Nom d’utilisateur <input name="username" required></label>
+    <label>Mot de passe <input name="password" type="password" required></label>
+    <button class="btn">Se connecter</button>
+  </form>
+</section>
+{% endblock %}

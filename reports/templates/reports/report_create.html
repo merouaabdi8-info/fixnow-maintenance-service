@@ -1,0 +1,14 @@
+{% extends "reports/base.html" %}
+{% block content %}
+<section class="narrow">
+  <h1>Signaler un problème</h1>
+  <form method="post" enctype="multipart/form-data" class="form">
+    {% csrf_token %}
+    {% for field in form %}
+      <label>{{ field.label }} {{ field }}</label>
+      {% for e in field.errors %}<p class="msg error">{{ e }}</p>{% endfor %}
+    {% endfor %}
+    <button class="btn">Envoyer le signalement</button>
+  </form>
+</section>
+{% endblock %}

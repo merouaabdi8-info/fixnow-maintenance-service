@@ -1,0 +1,30 @@
+{% extends "reports/base.html" %}
+{% block content %}
+<h1>Signalements</h1>
+{% if reports %}
+<div class="scroll">
+<table class="list">
+  <thead><tr><th>Titre</th><th>Catégorie</th><th>Lieu</th><th>Priorité</th><th>Statut</th><th>Date</th></tr></thead>
+  <tbody>
+  {% for r in reports %}
+    <tr>
+      <td><a href="{% url 'report_detail' r.pk %}">{{ r.title }}</a></td>
+      <td>{{ r.get_category_display }}</td>
+      <td>{{ r.location }}</td>
+      <td>{{ r.get_priority_display|default:"Non définie" }}</td>
+      <td><span class="status s-{{ r.status|slugify }}">{{ r.get_status_display }}</span></td>
+      <td>{{ r.created_at|date:"d/m/Y" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty">
+  <p>Aucun signalement pour le moment.</p>
+  {% if request.jwt_user.role == "STUDENT" %}
+    <a class="btn" href="{% url 'report_create' %}">Signaler un problème</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}
