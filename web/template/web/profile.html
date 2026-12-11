@@ -1,0 +1,13 @@
+{% extends "web/base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>My profile</h1>
+  <dl>
+    <dt>Username</dt><dd>{{ user_obj.username }}</dd>
+    <dt>Email</dt><dd>{{ user_obj.email }}</dd>
+    <dt>Role</dt><dd><span class="status">{{ user_obj.role }}</span></dd>
+    {% if user_obj.specialty %}<dt>Specialty</dt><dd>{{ user_obj.specialty }}</dd>{% endif %}
+  </dl>
+</div>
+{% endblock %}
